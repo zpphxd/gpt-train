@@ -1,0 +1,46 @@
+---
+chapter: 0
+title: "Welcome — what is GPT, and what are we building?"
+milestone: "You can explain, in one paragraph, what a language model is and how this course will get you to GPT-2."
+buzzwords: [language-model, token, autoregressive, transformer, parameter]
+videos: []
+papers: ["gpt2"]
+notebook: ""
+status: complete
+---
+
+## What you're about to build
+
+By the end of this course you'll have written, trained, and run your own GPT-2 (124M parameters) — the same model OpenAI released in 2019. Not "used GPT-2 through an API." Written every line of it. Watched the loss go down on your own training run.
+
+You don't have to be a graduate student. You have to be willing to read carefully and run code.
+
+## What GPT actually is
+
+GPT is a [[language-model]] — a function that, given some text, predicts the probability of what comes next. That's it. There is no inner reasoning module, no rules engine, no knowledge graph. It is one big mathematical function, parameterized by ~124 million numbers (in GPT-2's smallest size; ~1.5 billion in the biggest), trained to do one task: guess the next [[token]].
+
+The trick is that "guess the next token, billions of times, over the entire internet" turns out to require the model to learn something that looks an awful lot like reasoning, world knowledge, and style. That emergent behavior is the whole story of the last seven years of AI.
+
+## How it generates text
+
+When you ask GPT to write a sentence, it generates one [[token]] at a time. It looks at everything written so far, runs it through the network, and gets out a probability distribution over its ~50,000-token vocabulary. It samples one. Appends it. Repeats. This loop is what "[[autoregressive]]" means — each prediction feeds the next.
+
+The architecture doing this work is called a [[transformer]] — specifically a *decoder-only* transformer, which we'll build piece by piece starting in Chapter 10. The transformer itself is built out of *attention*, which is what made all this possible and is the subject of Chapter 11.
+
+## How this site is built
+
+This isn't a textbook. Three things make it different:
+
+1. **Every blue dotted word in this paragraph is a glossary [[parameter|term]].** Hover for a one-line definition, click for the deep dive. The deep dive has diagrams, the underlying math, a small code snippet, and links to "see also" terms. You can recurse — the deep dive itself has its own clickable terms.
+
+2. **You build alongside the chapter.** Most chapters end with an *Open in Colab* button that drops you into a half-finished notebook. You fill in the missing pieces. The model trains on a free Google T4 GPU; you don't need a graphics card.
+
+3. **You play with the variables.** Where it makes sense, chapters have sliders. Change `n_head` from 4 to 8 and watch the attention pattern reorganize itself. Crank the learning rate and watch the loss diverge. You'll remember things you tried better than things you read.
+
+## The path
+
+Chapters 0–8 cover everything Karpathy assumes you already know: tensors, autograd, what a neural network is, how to actually train one. Chapters 9–15 build a tiny working GPT from scratch — tokenization, embeddings, attention, the transformer block, the training loop. Chapters 16–20 scale that tiny GPT up to a real GPT-2 124M reproduction, dealing with optimizers, schedules, mixed precision, and distributed training along the way.
+
+You can do this. The fact that any of it works is a minor miracle, but the pieces themselves are simple — a few matrix multiplications, a softmax, a residual connection. The hard part is sitting with each piece long enough to feel why it has to be there.
+
+Click "Mark complete" below, then move on to Chapter 1.

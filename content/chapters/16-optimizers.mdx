@@ -1,0 +1,18 @@
+---
+chapter: 16
+title: "Optimizers — SGD, Adam, AdamW"
+milestone: "You can explain why GPT-2 uses AdamW and what the β1, β2, ε hyperparameters actually do."
+buzzwords: [sgd, momentum, adam, adamw, weight-decay]
+videos: [{ id: "l8pRSuU81PU", start: "00:55:00", title: "Karpathy — reproduce GPT-2 (optimizer)" }]
+papers: ["1412.6980", "1711.05101"]
+notebook: "ch16_optimizers.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+Plain [[sgd|SGD]] would train GPT-2, slowly. [[adamw|AdamW]] trains it ~2× faster and more stably. The difference is per-parameter adaptive learning rates and decoupled weight decay. We'll implement [[adam|Adam]] from scratch, fix the weight decay bug that AdamW addresses, and benchmark all three on the tiny GPT from Chapter 15.
+
+<PaperCard id="1711.05101" />
+
+<ColabButton notebook="ch16_optimizers.ipynb" label="Open the Chapter 16 notebook" />

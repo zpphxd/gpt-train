@@ -1,0 +1,12 @@
+---
+term: Autoregressive
+short: Generating one token at a time, where each new token is conditioned on every token that came before it.
+related: [language-model, causal-mask, sampling]
+chapter: 0
+---
+
+"Autoregressive" is the formal word for a generative process where the next output depends on the previous outputs of the same process. GPT generates text autoregressively: predict token *t*, append it to the input, predict token *t+1*, append, predict *t+2*, and so on until you hit a stop condition.
+
+The architectural consequence of this is the [[causal-mask|causal mask]] inside attention — during training, token *t* must not be allowed to peek at tokens *t+1, t+2, …*, otherwise the model would learn to cheat instead of learning to predict.
+
+The runtime consequence is that generation is fundamentally serial. You cannot generate token 100 until you have token 99. This is why inference latency for long outputs grows linearly with sequence length, and why so much engineering goes into KV-caching and speculative decoding — they're all trying to soften this constraint without violating it.

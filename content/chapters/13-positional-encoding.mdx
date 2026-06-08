@@ -1,0 +1,16 @@
+---
+chapter: 13
+title: "Positional encoding — telling the model what order"
+milestone: "You can implement learned absolute position embeddings and explain why attention without them is order-blind."
+buzzwords: [positional-encoding, sinusoidal, learned-positions, rope]
+videos: [{ id: "kCc8FmEb1nY", start: "00:42:00", title: "Karpathy — position embeddings" }]
+papers: []
+notebook: "ch13_positions.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+Self-attention is a *set* operation — it doesn't know what order its inputs came in. If you shuffled the tokens, the attention output would be identical (just shuffled). That's a disaster for language modeling. The fix is [[positional-encoding|positional encoding]]: inject "this is token #i in the sequence" into the representation. GPT-2 uses learned absolute positions; newer models use RoPE. We'll cover both.
+
+<ColabButton notebook="ch13_positions.ipynb" label="Open the Chapter 13 notebook" />

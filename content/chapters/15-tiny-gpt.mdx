@@ -1,0 +1,16 @@
+---
+chapter: 15
+title: "Training a tiny GPT end-to-end"
+milestone: "You have trained a working transformer on Tiny Shakespeare and it generates coherent-ish text."
+buzzwords: [training-loop, validation-loss, sampling, perplexity, temperature]
+videos: [{ id: "kCc8FmEb1nY", start: "01:50:00", title: "Karpathy — training and sampling" }]
+papers: []
+notebook: "ch15_tiny_gpt.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+You have all the pieces. This chapter is the integration step: stack the blocks from Chapter 14, set up the [[training-loop]] on the Tiny Shakespeare dataset, train for a few minutes on a free T4 GPU, and sample from your model. The output is bad (small model, small dataset), but it is recognizably trying to do something. This is the moment most students realize the rest of the course is just scaling.
+
+<ColabButton notebook="ch15_tiny_gpt.ipynb" label="Open the Chapter 15 notebook" />

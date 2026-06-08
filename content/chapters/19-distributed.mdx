@@ -1,0 +1,18 @@
+---
+chapter: 19
+title: "Distributed training — DDP and gradient accumulation"
+milestone: "You can scale a training script across multiple GPUs using DistributedDataParallel."
+buzzwords: [ddp, fsdp, gradient-accumulation, micro-batch]
+videos: [{ id: "l8pRSuU81PU", start: "03:00:00", title: "Karpathy — distributed training" }]
+papers: []
+notebook: "ch19_ddp.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+GPT-2 124M is small enough to train on a single GPU. The original training run used 8 GPUs. By Chapter 20 you'll do the same: split the batch across devices, compute gradients in parallel, all-reduce them, take a single step. [[ddp|DDP]] and [[gradient-accumulation|gradient accumulation]] are the two primitives that make this work.
+
+> Note: Colab gives you one GPU at a time, so the notebook in this chapter will run DDP with a single process (still valid for verification) and demonstrate gradient accumulation properly.
+
+<ColabButton notebook="ch19_ddp.ipynb" label="Open the Chapter 19 notebook" />

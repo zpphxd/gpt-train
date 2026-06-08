@@ -1,0 +1,12 @@
+---
+term: Query (Q)
+short: The "what am I looking for" vector — a linear projection of the token's embedding, used to score every earlier token's key.
+related: [self-attention, key, value, scaled-dot-product]
+chapter: 11
+---
+
+In attention, every token gets three vectors. The query is the one that asks. Computed as `Q = x @ W_Q`, where `x` is the token's embedding and `W_Q` is a learned weight matrix.
+
+The dot product `q_i · k_j` measures how much token *i*'s query "matches" token *j*'s key. Big positive number → high attention weight after softmax. The model learns `W_Q` and `W_K` jointly so that semantically related (token, earlier token) pairs produce high scores.
+
+There's no rule that says the query and key dimensions have to be the same as the embedding dimension, but in practice they almost always are (specifically, `head_dim = C / n_head` in multi-head attention). That keeps the bookkeeping simple.

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "1706.03762",
+    "title": "Attention Is All You Need",
+    "authors": "Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1706.03762",
+    "why": "The transformer. Self-attention as the only building block. Everything in this course after Ch 11 is downstream of this paper.",
+    "chapter": 11
+  },
+  {
+    "id": "gpt2",
+    "title": "Language Models are Unsupervised Multitask Learners (GPT-2)",
+    "authors": "Radford, Wu, Child, Luan, Amodei, Sutskever",
+    "year": 2019,
+    "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+    "why": "The exact model you are rebuilding. 124M to 1.5B parameters. Demonstrated that scaling a decoder-only transformer gives you task-agnostic language understanding.",
+    "chapter": 20
+  },
+  {
+    "id": "gpt1",
+    "title": "Improving Language Understanding by Generative Pre-Training (GPT-1)",
+    "authors": "Radford, Narasimhan, Salimans, Sutskever",
+    "year": 2018,
+    "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+    "why": "The original recipe — decoder-only transformer, unsupervised pre-training, supervised fine-tuning. GPT-2 just scaled it up.",
+    "chapter": 15
+  },
+  {
+    "id": "2005.14165",
+    "title": "Language Models are Few-Shot Learners (GPT-3)",
+    "authors": "Brown et al.",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2005.14165",
+    "why": "Scaling worked. 175B parameters, in-context learning emerged. Read this once you've built GPT-2 to see where the trajectory went.",
+    "chapter": 20
+  },
+  {
+    "id": "1508.07909",
+    "title": "Neural Machine Translation of Rare Words with Subword Units (BPE)",
+    "authors": "Sennrich, Haddow, Birch",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1508.07909",
+    "why": "The byte-pair-encoding algorithm GPT-2 uses for tokenization. Why we don't use words or characters.",
+    "chapter": 9
+  },
+  {
+    "id": "1607.06450",
+    "title": "Layer Normalization",
+    "authors": "Ba, Kiros, Hinton",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1607.06450",
+    "why": "Normalization across the feature axis instead of across the batch. Makes transformers trainable at depth.",
+    "chapter": 7
+  },
+  {
+    "id": "1412.6980",
+    "title": "Adam: A Method for Stochastic Optimization",
+    "authors": "Kingma, Ba",
+    "year": 2015,
+    "url": "https://arxiv.org/abs/1412.6980",
+    "why": "Adaptive learning rates per parameter. The default optimizer for transformers (replaced shortly by AdamW).",
+    "chapter": 16
+  },
+  {
+    "id": "1711.05101",
+    "title": "Decoupled Weight Decay Regularization (AdamW)",
+    "authors": "Loshchilov, Hutter",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1711.05101",
+    "why": "Adam with weight decay applied correctly. What you actually use to train GPT-2.",
+    "chapter": 16
+  },
+  {
+    "id": "1207.0580",
+    "title": "Improving neural networks by preventing co-adaptation of feature detectors (Dropout)",
+    "authors": "Hinton, Srivastava, Krizhevsky, Sutskever, Salakhutdinov",
+    "year": 2012,
+    "url": "https://arxiv.org/abs/1207.0580",
+    "why": "Randomly zero activations during training. A small but real piece of GPT-2's training recipe.",
+    "chapter": 6
+  },
+  {
+    "id": "1512.03385",
+    "title": "Deep Residual Learning for Image Recognition (ResNet)",
+    "authors": "He, Zhang, Ren, Sun",
+    "year": 2015,
+    "url": "https://arxiv.org/abs/1512.03385",
+    "why": "Residual connections — the y = x + f(x) pattern that lets you train deep networks. Every transformer block uses two of these.",
+    "chapter": 14
+  },
+  {
+    "id": "1310.4546",
+    "title": "Distributed Representations of Words and Phrases and their Compositionality (Word2Vec)",
+    "authors": "Mikolov, Sutskever, Chen, Corrado, Dean",
+    "year": 2013,
+    "url": "https://arxiv.org/abs/1310.4546",
+    "why": "The first time the world saw that semantic meaning could be learned as a dense vector. Embeddings start here.",
+    "chapter": 5
+  },
+  {
+    "id": "2001.08361",
+    "title": "Scaling Laws for Neural Language Models",
+    "authors": "Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu, Amodei",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2001.08361",
+    "why": "Loss scales as a power law in compute, data, and parameters. The reason the entire field decided to go bigger.",
+    "chapter": 20
+  },
+  {
+    "id": "2203.15556",
+    "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+    "authors": "Hoffmann et al.",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2203.15556",
+    "why": "Updated scaling laws — GPT-3 was undertrained. Tokens should scale roughly 1:1 with parameters.",
+    "chapter": 20
+  },
+  {
+    "id": "1502.03167",
+    "title": "Batch Normalization",
+    "authors": "Ioffe, Szegedy",
+    "year": 2015,
+    "url": "https://arxiv.org/abs/1502.03167",
+    "why": "Why LayerNorm exists. Read it to see what BatchNorm does well and where it breaks for sequence models.",
+    "chapter": 7
+  },
+  {
+    "id": "1606.08415",
+    "title": "Gaussian Error Linear Units (GELUs)",
+    "authors": "Hendrycks, Gimpel",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1606.08415",
+    "why": "The activation function inside every transformer MLP. Smoother than ReLU; small accuracy win.",
+    "chapter": 6
+  },
+  {
+    "id": "2205.14135",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": "Dao, Fu, Ermon, Rudra, Ré",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2205.14135",
+    "why": "Same attention math, drastically less memory. The reason you can train long-context models without buying more GPUs.",
+    "chapter": 18
+  },
+  {
+    "id": "bengio2003",
+    "title": "A Neural Probabilistic Language Model",
+    "authors": "Bengio, Ducharme, Vincent, Jauvin",
+    "year": 2003,
+    "url": "https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf",
+    "why": "The very first 'predict the next word from a learned embedding' paper. Karpathy's makemore MLP is a direct re-implementation.",
+    "chapter": 5
+  }
+]

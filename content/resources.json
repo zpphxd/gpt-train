@@ -1,0 +1,135 @@
+[
+  {
+    "name": "karpathy/build-nanogpt",
+    "url": "https://github.com/karpathy/build-nanogpt",
+    "kind": "code",
+    "what": "Karpathy's commit-by-commit build of GPT-2 124M. Each commit is a clean lesson boundary — our chapter notebooks mirror these.",
+    "license": "MIT"
+  },
+  {
+    "name": "karpathy/nanoGPT",
+    "url": "https://github.com/karpathy/nanoGPT",
+    "kind": "code",
+    "what": "The polished version. ~600 lines, can load OpenAI's GPT-2 weights directly.",
+    "license": "MIT"
+  },
+  {
+    "name": "jaymody/picoGPT",
+    "url": "https://github.com/jaymody/picoGPT",
+    "kind": "code",
+    "what": "40-line GPT-2 forward pass in pure numpy. Read after Chapter 11 to see how little code there really is.",
+    "license": "MIT"
+  },
+  {
+    "name": "rasbt/LLMs-from-scratch",
+    "url": "https://github.com/rasbt/LLMs-from-scratch",
+    "kind": "code",
+    "what": "Sebastian Raschka's book repo. A second voice on the same path — useful if a chapter here isn't clicking.",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "bbycroft.net/llm",
+    "url": "https://bbycroft.net/llm",
+    "kind": "viz",
+    "what": "3D walk-through of every weight and operation in a tiny GPT. Best companion to Chapters 14–15.",
+    "license": "open source"
+  },
+  {
+    "name": "The Illustrated Transformer",
+    "url": "https://jalammar.github.io/illustrated-transformer/",
+    "kind": "viz",
+    "what": "Jay Alammar's static-but-iconic transformer diagrams. Pairs with Chapter 11.",
+    "license": "free to read"
+  },
+  {
+    "name": "The Illustrated GPT-2",
+    "url": "https://jalammar.github.io/illustrated-gpt2/",
+    "kind": "viz",
+    "what": "Same author, GPT-2-specific. Pairs with Chapters 14–15.",
+    "license": "free to read"
+  },
+  {
+    "name": "Transformer Circuits Thread",
+    "url": "https://transformer-circuits.pub",
+    "kind": "research",
+    "what": "Anthropic's mechanistic-interpretability series. After Chapter 12, this is the rabbit hole.",
+    "license": "free to read"
+  },
+  {
+    "name": "BertViz",
+    "url": "https://github.com/jessevig/bertviz",
+    "kind": "viz",
+    "what": "Open any transformer in a notebook and visualize attention head-by-head. Run it in your Chapter 11 Colab.",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "Distill — Attention & Augmented RNNs",
+    "url": "https://distill.pub/2016/augmented-rnns/",
+    "kind": "viz",
+    "what": "The seminal interactive explanation of attention. Read before Chapter 11.",
+    "license": "CC BY 4.0"
+  },
+  {
+    "name": "Hugging Face NLP/LLM Course",
+    "url": "https://huggingface.co/learn/llm-course",
+    "kind": "curriculum",
+    "what": "A second full curriculum, focused on using pre-trained models rather than building from scratch. Complement, not substitute.",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "d2l.ai — Dive into Deep Learning",
+    "url": "https://d2l.ai",
+    "kind": "curriculum",
+    "what": "Free textbook with runnable code in PyTorch, TF, and JAX. Chapter 11 has the transformer chapter we cite most.",
+    "license": "open"
+  },
+  {
+    "name": "fast.ai — Practical Deep Learning",
+    "url": "https://course.fast.ai",
+    "kind": "curriculum",
+    "what": "Jeremy Howard's top-down course. Use what's running before you understand why — a different philosophy from this site, equally valid.",
+    "license": "free"
+  },
+  {
+    "name": "Karpathy — Zero to Hero",
+    "url": "https://karpathy.ai/zero-to-hero.html",
+    "kind": "curriculum",
+    "what": "The video playlist this whole site is paced against.",
+    "license": "free"
+  },
+  {
+    "name": "Hugging Face Transformers Glossary",
+    "url": "https://huggingface.co/docs/transformers/glossary",
+    "kind": "glossary",
+    "what": "Canonical short definitions for transformer terminology. Several of our glossary entries are seeded from here (Apache-2.0, attributed).",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "Google ML Glossary",
+    "url": "https://developers.google.com/machine-learning/glossary",
+    "kind": "glossary",
+    "what": "Broader and slightly less transformer-specific. Useful for foundational terms in Chapters 1–8.",
+    "license": "CC BY 4.0"
+  },
+  {
+    "name": "Transformers.js (Xenova/gpt2)",
+    "url": "https://huggingface.co/Xenova/gpt2",
+    "kind": "demo",
+    "what": "GPT-2 small running in your browser via ONNX. Powers the live inference demo on the home page.",
+    "license": "MIT (Transformers.js) / OpenAI Modified MIT (weights)"
+  },
+  {
+    "name": "JupyterLite",
+    "url": "https://jupyterlite.readthedocs.io",
+    "kind": "demo",
+    "what": "A full Jupyter UI running on Pyodide. Useful if you want to run our micrograd notebook (Ch 2) without leaving the browser.",
+    "license": "BSD-3"
+  },
+  {
+    "name": "TinyStories",
+    "url": "https://huggingface.co/jacksuuuu/tinystories",
+    "kind": "demo",
+    "what": "Tiny models that say coherent things. A reality-check companion to Chapter 20's scaling-laws discussion.",
+    "license": "varies by checkpoint"
+  }
+]

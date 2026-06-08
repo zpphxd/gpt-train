@@ -1,0 +1,22 @@
+---
+term: Self-attention
+short: The mechanism by which each token mixes information from every earlier token, weighted by a learned similarity score.
+related: [query, key, value, scaled-dot-product, attention-weights, causal-mask, multi-head]
+chapter: 11
+---
+
+Self-attention is the only genuinely new component in a transformer. Three steps:
+
+1. From each token's embedding, project to three vectors — a query Q, a key K, a value V.
+2. Compute attention weights: how much each token should attend to each earlier token, by taking the dot product of every query with every key (scaled, then softmaxed).
+3. Each token's output is a weighted sum of the value vectors, with the weights from step 2.
+
+In one line:
+
+```python
+out = (Q @ K.transpose(-2, -1) / math.sqrt(C)).softmax(-1) @ V
+```
+
+The "self" in self-attention means Q, K, and V all come from the same input sequence — as opposed to cross-attention (used in encoder-decoder transformers), where Q comes from the decoder and K, V come from the encoder.
+
+The intuition that makes this work: representing tokens as the *result of attending to context* turns out to be a much better learning signal than representing them by raw embedding alone, because the model can route information from wherever it's relevant rather than relying on a fixed positional structure.

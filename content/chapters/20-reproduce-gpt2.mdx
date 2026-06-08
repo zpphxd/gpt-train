@@ -1,0 +1,26 @@
+---
+chapter: 20
+title: "Reproducing GPT-2 124M — the finale"
+milestone: "You have trained a model that matches OpenAI's GPT-2 small on the HellaSwag eval."
+buzzwords: [scaling-laws, chinchilla, perplexity, hellaswag, fineweb-edu]
+videos: [{ id: "l8pRSuU81PU", start: "03:30:00", title: "Karpathy — the full training run" }]
+papers: ["gpt2", "2001.08361", "2203.15556"]
+notebook: "ch20_reproduce_gpt2.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+You assemble everything: tokenizer (Ch 9), embeddings (Ch 10), the block stack (Ch 14), the training loop (Ch 15), the AdamW optimizer (Ch 16), the schedule (Ch 17), mixed precision and FlashAttention (Ch 18), and DDP (Ch 19). You train on FineWeb-Edu. After ~$10 of cloud GPU time you have a model that matches the original GPT-2 124M on HellaSwag.
+
+This is the chapter where Karpathy's 4-hour video is essentially the canonical reference. Watch the whole thing while you train.
+
+<PaperCard id="gpt2" />
+<PaperCard id="2001.08361" />
+<PaperCard id="2203.15556" />
+
+<ColabButton notebook="ch20_reproduce_gpt2.ipynb" label="Open the Chapter 20 notebook" />
+
+## What comes next
+
+A trained base model isn't ChatGPT. Instruction tuning, RLHF, tool use, longer context, mixture-of-experts, multimodal — that's all the rest of the field. You now have the foundation to read any of those papers and follow what they're doing.

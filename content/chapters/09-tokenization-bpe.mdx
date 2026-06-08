@@ -1,0 +1,18 @@
+---
+chapter: 9
+title: "Tokenization and BPE"
+milestone: "You can implement byte-pair encoding from scratch and load GPT-2's tokenizer to verify your output."
+buzzwords: [tokenization, bpe, vocabulary, byte-fallback, tiktoken]
+videos: [{ id: "zduSFxRajkE", start: "00:00:00", title: "Karpathy — Let's build the GPT Tokenizer" }]
+papers: ["1508.07909"]
+notebook: "ch09_bpe.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+GPT does not work on words. It works on [[token|tokens]] — sub-word units produced by [[bpe|byte-pair encoding]]. This is the source of half the weird behavior you've seen in LLMs (letter counting, math, certain non-English languages). You'll build a BPE tokenizer from scratch and then load the real GPT-2 tokenizer and verify your output matches.
+
+<PaperCard id="1508.07909" />
+
+<ColabButton notebook="ch09_bpe.ipynb" label="Open the Chapter 9 notebook" />

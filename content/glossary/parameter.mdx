@@ -1,0 +1,15 @@
+---
+term: Parameter
+short: A learnable number in the model — i.e., something that gets updated by gradient descent during training.
+related: [weight, bias, gradient, scaling-laws]
+chapter: 0
+---
+
+A parameter is any number in the model that the optimizer is allowed to change. The weights of every linear layer, the values in every embedding table, the biases, the LayerNorm gains and offsets — all parameters. Activations, gradients, the data itself — not parameters.
+
+When you hear "GPT-2 124M," the 124M is the parameter count. The math is:
+- ~38M in the embedding + unembedding tables
+- ~85M in the 12 transformer blocks (attention QKV/output projections + MLP)
+- ~1M of biases and LayerNorm
+
+Why this number matters: by the [[scaling-laws|scaling laws]] of Kaplan et al. (2020), test loss scales as a power law in parameters, given enough data and compute. Doubling parameters, holding data and compute roughly proportional, gives you a predictable improvement. It is one of the most reliable predictions in modern ML.

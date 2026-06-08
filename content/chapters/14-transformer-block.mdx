@@ -1,0 +1,20 @@
+---
+chapter: 14
+title: "The transformer block"
+milestone: "You can implement a full GPT-2 transformer block in ~30 lines of PyTorch."
+buzzwords: [residual-connection, mlp-block, feedforward, gelu]
+videos: [{ id: "kCc8FmEb1nY", start: "01:42:00", title: "Karpathy — the block" }]
+papers: ["1512.03385"]
+notebook: "ch14_block.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+The full transformer block is: LayerNorm → multi-head attention → residual add → LayerNorm → MLP → residual add. Two sublayers, two [[residual-connection|residual connections]], two LayerNorms. GPT-2 stacks 12 of these. We'll write one, stack it, count the parameters, and check the math against the GPT-2 paper.
+
+The single best place to *see* what we're building is [bbycroft.net/llm](https://bbycroft.net/llm) — open it in another tab and rotate the model as you read this chapter.
+
+<PaperCard id="1512.03385" />
+
+<ColabButton notebook="ch14_block.ipynb" label="Open the Chapter 14 notebook" />

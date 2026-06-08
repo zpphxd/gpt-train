@@ -1,0 +1,14 @@
+---
+term: Head dimension
+short: The size of each individual attention head's Q/K/V — equal to embedding_dim divided by n_head.
+related: [multi-head, self-attention, scaled-dot-product]
+chapter: 11
+---
+
+Multi-head attention takes the `(B, T, C)` embedding and splits the last axis across `n_head` parallel heads. Each head gets a Q/K/V of size `head_dim = C / n_head`.
+
+For GPT-2 small: `C = 768`, `n_head = 12`, so `head_dim = 64`.
+
+Total parameter count for QKV is the same whether you have 1 head of dim 768 or 12 heads of dim 64 — it's `3 * C * C` either way. What changes is the expressivity of the attention pattern: with more heads, each head focuses on a smaller subspace, and the model gets multiple "perspectives" on the same context.
+
+The `1/√d` scaling in `softmax(QKᵀ/√d)` uses `d = head_dim`, not `d = C`. That's why the formula stays well-conditioned even as you change `n_head`.

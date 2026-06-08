@@ -1,0 +1,18 @@
+---
+term: Softmax
+short: A function that converts a vector of real numbers into a probability distribution by exponentiating and normalizing.
+related: [scaled-dot-product, attention-weights, cross-entropy, temperature]
+chapter: 11
+---
+
+Softmax of a vector `x` is `exp(x) / sum(exp(x))`. Properties:
+- Every output is positive.
+- Outputs sum to 1.
+- Larger inputs get exponentially larger outputs — the function emphasizes the biggest values.
+
+It shows up in transformers in two places:
+
+1. **Inside attention**, to turn dot-product scores into attention weights.
+2. **At the output**, to turn the model's final logits into a probability distribution over the vocabulary.
+
+There's a sampling parameter called *temperature*: replacing `softmax(logits)` with `softmax(logits / T)` flattens the distribution as `T` grows and sharpens it as `T` shrinks. `T = 0` (the limit) is "argmax" — always pick the most likely token, the most deterministic and most boring generation strategy.

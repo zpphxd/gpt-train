@@ -1,0 +1,20 @@
+---
+term: Token
+short: The discrete unit a language model consumes and produces — typically a sub-word chunk, not a whole word.
+related: [tokenization, bpe, vocabulary, embedding]
+chapter: 0
+---
+
+A token is whatever atomic unit you've decided to split text into before feeding it to the model. For GPT-2 those units are sub-word chunks produced by [[bpe|byte-pair encoding]] — there are ~50,257 of them, called the *vocabulary*.
+
+Quick examples (using GPT-2's tokenizer):
+- `"hello"` → `["hello"]` (one token)
+- `"transformer"` → `["transform", "er"]` (two tokens)
+- `"antidisestablishmentarianism"` → `["ant", "id", "isest", "abl", "ishment", "arian", "ism"]` (seven tokens)
+- `" "` (a leading space) is usually merged into the following token.
+
+Because tokens are sub-word, a model that has never seen a specific word can still represent it as a sequence of pieces. That's the whole reason BPE exists.
+
+Two things to know that bite people:
+- **Token count is not character count.** A 1024-token context window is roughly 750 English words, but only ~300 if the text is mostly code or non-Latin scripts.
+- **Letter-level tasks are hard.** Counting letters in a word, reversing a string, doing arithmetic digit-by-digit — these are all difficult for the model because it can't see the letters; it sees opaque token IDs.

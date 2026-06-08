@@ -1,0 +1,19 @@
+---
+term: Embedding
+short: A learned dense vector representation of a discrete input — typically a row in a lookup table indexed by token ID.
+related: [token, embedding-table, token-embedding, position-embedding]
+chapter: 5
+---
+
+An embedding is how discrete inputs (token IDs, integers from 0 to V−1) become continuous vectors that the rest of the network can do math with. The mechanism is a lookup table — a learnable matrix of shape `(V, C)` where row *i* is the embedding for token *i*.
+
+In PyTorch:
+
+```python
+wte = nn.Embedding(vocab_size, n_embed)   # (V, C)
+x = wte(input_ids)                        # (B, T) -> (B, T, C)
+```
+
+The embedding table is initialized randomly and updated by gradient descent like any other parameter. After training, the rows tend to organize themselves by semantic similarity — embeddings of words that play similar roles end up close to each other in vector space. This is the lineage that goes back to word2vec.
+
+GPT-2 actually uses *two* embedding tables: one for token identity (`wte`), one for position (`wpe`). They're summed to form the input to the first transformer block. There's a small trick where the unembedding matrix at the output is tied to `wte` — same weights, used twice. Saves ~40M parameters.

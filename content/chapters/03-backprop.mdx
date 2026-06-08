@@ -1,0 +1,16 @@
+---
+chapter: 3
+title: "Backpropagation — the chain rule, applied"
+milestone: "You can hand-derive the gradient of cross-entropy through a two-layer MLP."
+buzzwords: [backprop, chain-rule, local-gradient, topological-sort]
+videos: [{ id: "VMj-3S1tku0", start: "01:30:00", title: "Karpathy — micrograd (backward section)" }]
+papers: []
+notebook: "ch03_backprop.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+[[backprop|Backpropagation]] is the [[chain-rule]] from calculus, applied to a [[computational-graph]] in reverse order. This chapter goes slow and concrete: we take a tiny scalar graph, write out the math symbolically, and verify that micrograd's gradients match a finite-difference check. By the end the word "backprop" will mean a specific algorithm, not a black box.
+
+<ColabButton notebook="ch03_backprop.ipynb" label="Open the Chapter 3 notebook" />

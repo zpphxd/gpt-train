@@ -1,0 +1,18 @@
+---
+chapter: 7
+title: "BatchNorm and LayerNorm"
+milestone: "You can explain why every transformer uses LayerNorm and what would go wrong with BatchNorm."
+buzzwords: [batchnorm, layernorm, normalization, pre-ln, post-ln]
+videos: [{ id: "P6sfmUTpUmc", start: "01:00:00", title: "Karpathy — makemore part 3 (BatchNorm)" }]
+papers: ["1502.03167", "1607.06450"]
+notebook: "ch07_normalization.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+[[batchnorm|BatchNorm]] was the breakthrough of 2015 — it let people train very deep networks for the first time. Then transformers came along and BatchNorm broke. [[layernorm|LayerNorm]] replaced it. This chapter walks through what changed and why every modern transformer uses Pre-LN (normalize *before* the sublayer, not after) — a tiny architectural detail with outsized stability benefits.
+
+<PaperCard id="1607.06450" />
+
+<ColabButton notebook="ch07_normalization.ipynb" label="Open the Chapter 7 notebook" />

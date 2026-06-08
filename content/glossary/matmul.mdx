@@ -1,0 +1,21 @@
+---
+term: Matmul
+short: Matrix multiplication — the dominant operation by FLOPs inside a transformer.
+related: [tensor, shape, gpu]
+chapter: 1
+---
+
+Matrix multiplication: `A @ B` where `A` is `(m, k)` and `B` is `(k, n)`, giving `(m, n)`. Every entry of the output is a dot product of a row of `A` with a column of `B`.
+
+In PyTorch the `@` operator does this. It also handles batched matmul: `(B, T, k) @ (B, k, n) → (B, T, n)` — the leading dimensions broadcast/align, the last two follow matrix-multiply rules.
+
+Inside a single GPT-2 forward pass, more than 95% of the compute (FLOPs) is in matmuls. Two big sources: the QKV projection in attention (`x @ W_qkv`) and the up/down projections in the MLP block. The reason GPUs are essential is that they have specialized hardware (Tensor Cores) that performs matmul ~10× faster than general arithmetic.
+
+When you read attention code:
+
+```python
+attn = (Q @ K.transpose(-2, -1)) / math.sqrt(C)   # (B, T, T)
+out = attn.softmax(-1) @ V                        # (B, T, C)
+```
+
+That's two matmuls and a softmax. Everything else is bookkeeping.

@@ -1,0 +1,16 @@
+---
+chapter: 12
+title: "Multi-head attention"
+milestone: "You can implement multi-head attention as a single fused matmul and explain why we split the embedding dim into heads."
+buzzwords: [multi-head, head-dim, qkv-projection, concat-heads]
+videos: [{ id: "kCc8FmEb1nY", start: "01:24:00", title: "Karpathy — multi-head attention" }]
+papers: ["1706.03762"]
+notebook: "ch12_multi_head.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+Chapter 11 had one [[self-attention]] head. The real transformer runs many in parallel — GPT-2 small uses 12. Each head operates on a smaller slice (`head_dim = C / n_head`) of the embedding, and the outputs are concatenated back together. The architectural insight: it costs nothing extra in parameters, but lets the model attend in multiple "ways" simultaneously.
+
+<ColabButton notebook="ch12_multi_head.ipynb" label="Open the Chapter 12 notebook" />

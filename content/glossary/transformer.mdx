@@ -1,0 +1,21 @@
+---
+term: Transformer
+short: A neural network architecture built primarily out of self-attention and MLP layers, introduced in "Attention Is All You Need" (2017).
+related: [self-attention, residual-connection, layernorm, mlp-block]
+chapter: 0
+---
+
+The transformer is the architecture under nearly every modern language model. The 2017 paper introduced two variants — encoder-decoder (translation) and decoder-only (language modeling). GPT-2 is decoder-only.
+
+A decoder-only transformer is just this, repeated *N* times:
+
+```
+x = x + attention(layernorm(x))   # the attention sublayer
+x = x + mlp(layernorm(x))         # the MLP sublayer
+```
+
+Two sublayers per block, both wrapped in residual connections, both preceded by a LayerNorm. GPT-2 small (124M) uses 12 blocks like this; GPT-2 XL uses 48.
+
+Around those blocks: an input layer (token embedding + position embedding, summed) and an output layer (a linear projection to vocabulary size, then softmax to get next-token probabilities). That's it. The entire model.
+
+The reason this architecture won the field is partly empirical (it works well) and partly economic (the matmuls are easy to parallelize on GPUs, unlike RNNs which are inherently sequential).

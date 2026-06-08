@@ -1,0 +1,18 @@
+---
+chapter: 17
+title: "Learning-rate schedules, warmup, gradient clipping"
+milestone: "You can implement cosine LR decay with linear warmup and explain why every step matters at scale."
+buzzwords: [lr-warmup, cosine-decay, grad-clip]
+videos: [{ id: "l8pRSuU81PU", start: "01:30:00", title: "Karpathy — LR schedule and clipping" }]
+papers: []
+notebook: "ch17_lr_schedule.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+Training small models, the LR schedule barely matters. Training GPT-2 124M, the LR schedule is the difference between converging and diverging. You'll implement linear warmup (start at zero, ramp up over the first ~715 steps), cosine decay (smoothly decrease toward a small fraction of peak LR), and gradient clipping (cap the gradient norm at 1.0). Below is a live preview of what these curves look like — slide the LR around.
+
+<LossCurveViz />
+
+<ColabButton notebook="ch17_lr_schedule.ipynb" label="Open the Chapter 17 notebook" />

@@ -1,0 +1,17 @@
+---
+term: Tensor
+short: A multi-dimensional array of numbers — the only data structure inside a deep learning model.
+related: [shape, dtype, matmul, gpu]
+chapter: 1
+---
+
+A tensor is just a multi-dimensional array. PyTorch's `torch.Tensor`, NumPy's `ndarray`, JAX's `Array` — all the same idea. A 0-D tensor is a scalar, a 1-D tensor is a vector, a 2-D tensor is a matrix, and an *n*-D tensor is whatever generalization of those you need.
+
+Every concrete thing inside GPT — the input tokens, the embedding table, the attention weights, the gradients, the final probability distribution — is a tensor. Operations on tensors (matmul, softmax, indexing, reshaping) are the operations the model is built from.
+
+Three things you'll be doing constantly:
+- **Reading shapes.** `(B, T, C)` will become as familiar to you as `(x, y, z)` is in geometry.
+- **Reshaping.** `view`, `reshape`, `transpose`, `permute` — same data, different layout.
+- **Broadcasting.** Adding a `(C,)` to a `(B, T, C)` because the shapes align from the right.
+
+Tensors live on a *device* (CPU or GPU) and have a *dtype* (`float32`, `bfloat16`, `int64`, …). Operations between tensors require them to be on the same device; some operations require the same dtype.

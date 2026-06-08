@@ -1,0 +1,18 @@
+---
+chapter: 2
+title: "Autograd from scratch — building micrograd"
+milestone: "You can implement reverse-mode automatic differentiation in ~150 lines of Python."
+buzzwords: [autograd, computational-graph, chain-rule, gradient, scalar]
+videos: [{ id: "VMj-3S1tku0", start: "00:00:00", title: "Karpathy — micrograd" }]
+papers: []
+notebook: "ch02_micrograd.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+PyTorch's `.backward()` is not magic — it's a couple hundred lines of code building and walking a [[computational-graph]]. In this chapter you write your own, on scalars. By the end you'll have a tiny library that can train a small neural net using gradients you computed yourself, and PyTorch's autograd will stop feeling mysterious.
+
+This chapter follows Karpathy's micrograd video closely. The notebook is the half-finished version of his repo; your job is to fill in the operator overloading and the topological backward pass.
+
+<ColabButton notebook="ch02_micrograd.ipynb" label="Open the Chapter 2 notebook" />

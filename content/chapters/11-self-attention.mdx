@@ -1,0 +1,96 @@
+---
+chapter: 11
+title: "Self-attention — the only new idea in the transformer"
+milestone: "You can derive the equation softmax(QKᵀ/√d)V from scratch and explain why every piece is there."
+buzzwords: [self-attention, query, key, value, scaled-dot-product, softmax, attention-weights, causal-mask, head-dim, embedding]
+videos: [{ id: "kCc8FmEb1nY", start: "01:11:00", title: "Karpathy — Let's build GPT (the attention section)" }]
+papers: ["1706.03762"]
+notebook: "ch11_self_attention.ipynb"
+status: complete
+---
+
+Self-attention is the only genuinely new idea in the transformer. Everything else in the architecture — the MLPs, the residuals, the LayerNorms — is borrowed from earlier neural networks. If you understand this chapter, you understand transformers.
+
+The good news: it is one matrix multiplication, one elementwise division, one softmax, and another matrix multiplication. Four operations. We're going to build them up from a problem.
+
+<PaperCard id="1706.03762" />
+
+## The problem attention solves
+
+Suppose you're a model trying to predict the next [[token]] after this sentence:
+
+> The cat that we adopted last week from the shelter is
+
+The next word is probably "hungry," "small," "sleeping," — something about the cat. To pick a sensible word, you need to know that "is" refers back to "cat," not "shelter" or "week." You need to *attend* to the right earlier word.
+
+An older architecture (an RNN) would try to do this by squeezing the entire history into a single fixed-size vector that gets passed forward token by token. By the time you're at "is," the information about "cat" is buried under a dozen update steps and partially overwritten. Attention skips the buried-information problem by letting every token directly look back at every earlier token and pull what it needs.
+
+## Q, K, V — three views of the same word
+
+For each [[token]] in the sequence, attention produces three different vectors:
+
+- **Query** (Q) — "what am I looking for?"
+- **Key** (K) — "what kind of thing am I?"
+- **Value** (V) — "what would I contribute if you picked me?"
+
+All three are computed by multiplying the token's [[embedding]] by a different learned weight matrix. So if your embedding dimension is `C`, then `W_Q`, `W_K`, `W_V` are each `C × C` matrices and `Q = x @ W_Q`, `K = x @ W_K`, `V = x @ W_V`.
+
+The names are evocative but the operation is mundane: three linear projections.
+
+## The four-step formula
+
+Given Q, K, V of shape `(B, T, C)` where `B` is batch, `T` is sequence length, `C` is the embedding/[[head-dim|head dimension]]:
+
+**Step 1 — Score every pair.** Compute `Q @ Kᵀ` — that's `(B, T, T)`. Entry `[i, j]` is the dot product of token *i*'s query with token *j*'s key. A big number means "token *j* is relevant to what token *i* is looking for."
+
+**Step 2 — Scale.** Divide by `√C`. The dot products of large-dimensional vectors have large variance; without this scaling the next step (softmax) saturates and the gradient dies. This is what "[[scaled-dot-product|scaled]] dot-product attention" refers to.
+
+**Step 3 — Normalize.** Apply [[softmax]] along the last axis. Now each row is a probability distribution over which earlier tokens to attend to. We call this matrix the [[attention-weights]].
+
+**Step 4 — Mix.** Multiply by V: `attn @ V` of shape `(B, T, T) @ (B, T, C) = (B, T, C)`. Each output position is a weighted sum of all the value vectors, with the weights coming from step 3.
+
+That's it. In one line of PyTorch:
+
+```python
+out = (Q @ K.transpose(-2, -1) / math.sqrt(C)).softmax(-1) @ V
+```
+
+## The causal mask — the only complication
+
+GPT is [[autoregressive]] — when predicting token *i*, it can only look at tokens *0…i*, never tokens *i+1, i+2, …*. Otherwise, training would let the model cheat (it would learn to copy the answer from the future, get zero loss, and fail at inference time when there is no future).
+
+The fix is a [[causal-mask]]: before the softmax in step 3, we set every entry above the diagonal of the score matrix to `-∞`. Softmax of `-∞` is zero, so those positions get zero attention weight. The diagonal and below are untouched — every token can still attend to itself and to all earlier tokens.
+
+In code:
+
+```python
+T = scores.size(-1)
+mask = torch.tril(torch.ones(T, T))     # lower-triangular ones
+scores = scores.masked_fill(mask == 0, float("-inf"))
+```
+
+## Play with it
+
+Below is the attention weight matrix for a fixed example sentence, with sliders for `n_head` (how many parallel attention "perspectives" you split the embedding into — Chapter 12 covers this) and which head you're looking at. Drag the sliders. Notice:
+
+- With `n_head = 1`, you see one big global attention pattern.
+- With more heads, each head develops a different "job" — some attend mostly to the previous token, some look further back, some look at specific syntactic positions.
+- Cells above the diagonal are always white. That's the [[causal-mask]] at work.
+
+<AttentionViz />
+
+## Why this works
+
+It is genuinely surprising that a stack of these layers, trained on a next-token-prediction loss, ends up producing something that can write essays. There is not a deep "why" answer yet — the field is still figuring out what's actually happening inside trained transformers. Anthropic's [Transformer Circuits](https://transformer-circuits.pub) thread is the rabbit hole if you want to go further; we'll point at it again in Chapter 12.
+
+For now: you have the four operations memorized. That's enough to build it.
+
+## The reference visualization
+
+When you're stuck on a piece of the transformer architecture, [bbycroft.net/llm](https://bbycroft.net/llm) is the best single resource on the internet. It is a 3D walkthrough of a tiny GPT — every weight, every operation, every attention head, rotated and labeled. Open it in another tab while you read this chapter.
+
+## Finish the chapter in Colab
+
+<ColabButton notebook="ch11_self_attention.ipynb" label="Open the Chapter 11 notebook" />
+
+The notebook walks you from "compute Q, K, V" to "your one-head attention matches `torch.nn.functional.scaled_dot_product_attention` exactly." Expected time: 45–60 minutes. This is the most important notebook in the course; don't skip the part at the end where you remove the causal mask and watch your training loss go to zero (and your validation loss to garbage).

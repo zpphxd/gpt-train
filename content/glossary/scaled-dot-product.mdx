@@ -1,0 +1,15 @@
+---
+term: Scaled dot-product attention
+short: The specific attention formula softmax(QKᵀ/√d)·V, where d is the head dimension. The "scaled" refers to the 1/√d.
+related: [self-attention, softmax, attention-weights]
+chapter: 11
+---
+
+This is the formal name for the attention used in transformers. Three components:
+
+- **Dot product** — `Q @ Kᵀ` measures pairwise similarity.
+- **Scaling** — divide by `√d`, where `d` is the per-head dimension. Without this, the dot products of high-dimensional vectors have variance ~d, which saturates the softmax (most weight on a single position, near-zero gradient elsewhere).
+- **Softmax** — turn the (scaled) scores into a probability distribution over earlier tokens.
+- **Weighted sum** — multiply the resulting distribution by V to mix the value vectors.
+
+The 1/√d is the only piece that distinguishes this from earlier "additive" attention used in 2014-era seq2seq models. It's a one-line change with an outsized effect on trainability at depth.

@@ -1,0 +1,16 @@
+---
+term: Value (V)
+short: The "content vector" — a linear projection of the token's embedding, weighted-summed to produce the attention output.
+related: [self-attention, query, key, attention-weights]
+chapter: 11
+---
+
+The value is the content carried by each token, separate from how it's selected. Computed as `V = x @ W_V`, a learned linear projection.
+
+After the attention weights have been computed (via Q and K), the output for token *i* is a weighted sum of the value vectors:
+
+```python
+out_i = sum_j (attn_weight[i, j] * V[j])
+```
+
+Why have a separate V from Q and K? Because selecting and carrying are two different functions. The model wants the freedom to attend to a token (based on its key) while pulling a transformed version of its information (the value). Concretely, you might attend to the word "cat" because its key matches a "noun-subject" query, but pull a value that encodes "small mammal" properties.

@@ -1,0 +1,12 @@
+---
+term: Key (K)
+short: The "what kind of thing am I" vector — a linear projection of the token's embedding, scored against every later token's query.
+related: [self-attention, query, value, scaled-dot-product]
+chapter: 11
+---
+
+The key is the "tag" each token presents to be searched against. Computed as `K = x @ W_K` — a learned linear projection of the token's embedding.
+
+When token *i* attends back over the sequence, it computes `q_i · k_j` for every earlier *j*. Big score → token *j* gets weighted heavily in the output. The keys are deliberately separate from the values: the model decides *what to attend to* using Q and K, and *what content to pull* using V.
+
+It's worth noting that Q and K only ever interact via dot product. They don't have to be on the same scale as the rest of the model — that's part of why we divide by √(head_dim) before the softmax, to keep the dot products from blowing up at high dimensions.

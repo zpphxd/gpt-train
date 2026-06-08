@@ -1,0 +1,17 @@
+---
+term: GPU
+short: A graphics processor — extremely good at large parallel matrix multiplications, which is what transformers spend their time on.
+related: [matmul, fp16, bf16, ddp]
+chapter: 1
+---
+
+CPUs run a few threads, very fast, with deep branch prediction and big caches — great for irregular code. GPUs run thousands of threads in lockstep on simple arithmetic — great for matrix multiplications.
+
+A GPT-2 forward pass is overwhelmingly matrix multiplications, so a GPU runs it ~50–500× faster than a CPU of similar cost. This is why every line in this course that involves real training has a "use the GPU" instruction.
+
+What you'll use:
+- **Colab T4** (free tier): ~8 TFLOPS, 16 GB memory. Fine for everything through Chapter 19.
+- **Colab A100** (paid): ~150 TFLOPS, 40 GB memory. What you'd want for the Chapter 20 full training run if you don't have local hardware.
+- **Apple Silicon MPS** (your M1/M2/M3 Mac): works for small models, slower than CUDA, occasional dtype quirks. Useful for development.
+
+The PyTorch API is uniform: `x = x.to("cuda")` moves a tensor to the GPU. Models and their inputs must be on the same device or you get an error.

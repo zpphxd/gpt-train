@@ -1,0 +1,58 @@
+[
+  {
+    "id": "VMj-3S1tku0",
+    "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "runtime": "2h 25m",
+    "chapters": [2, 3],
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "what": "Karpathy builds a working autograd engine in pure Python. If you do nothing else, do this."
+  },
+  {
+    "id": "PaCmpygFfXo",
+    "title": "The spelled-out intro to language modeling: building makemore",
+    "runtime": "1h 57m",
+    "chapters": [4, 5],
+    "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "what": "Bigram model → MLP. The transition from counting to learned embeddings."
+  },
+  {
+    "id": "TCH_1BHY58I",
+    "title": "Building makemore Part 3: Activations & Gradients, BatchNorm",
+    "runtime": "1h 55m",
+    "chapters": [6, 7],
+    "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "what": "Why initialization matters. BatchNorm and the path to LayerNorm."
+  },
+  {
+    "id": "t3YJ5hKiMQ0",
+    "title": "Building makemore Part 5: Building a WaveNet",
+    "runtime": "56m",
+    "chapters": [8],
+    "url": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0",
+    "what": "Hierarchical features, dilated convolutions — useful intuition for the transformer block stack."
+  },
+  {
+    "id": "zduSFxRajkE",
+    "title": "Let's build the GPT Tokenizer",
+    "runtime": "2h 13m",
+    "chapters": [9],
+    "url": "https://www.youtube.com/watch?v=zduSFxRajkE",
+    "what": "BPE from scratch. Why GPT-2's tokenizer looks the way it does."
+  },
+  {
+    "id": "kCc8FmEb1nY",
+    "title": "Let's build GPT: from scratch, in code, spelled out",
+    "runtime": "1h 56m",
+    "chapters": [10, 11, 12, 13, 14, 15],
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "what": "The whole transformer architecture, built one block at a time, training on Tiny Shakespeare."
+  },
+  {
+    "id": "l8pRSuU81PU",
+    "title": "Let's reproduce GPT-2 (124M)",
+    "runtime": "4h 01m",
+    "chapters": [16, 17, 18, 19, 20],
+    "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+    "what": "The full GPT-2 124M training pipeline — optimizer, schedule, mixed precision, DDP, eval. The finale of this course."
+  }
+]

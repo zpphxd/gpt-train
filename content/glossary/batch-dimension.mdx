@@ -1,0 +1,15 @@
+---
+term: Batch dimension
+short: The leading axis of a training tensor — independent examples stacked together so the GPU can process them in parallel.
+related: [tensor, shape, gpu, micro-batch]
+chapter: 1
+---
+
+You almost never train on one example at a time. You stack *B* examples into a tensor of shape `(B, ...)` and run them through the model together. Why:
+
+- GPUs are designed for parallel work. Processing one example uses ~1% of the chip; processing 64 uses ~70%.
+- Averaging the loss over a batch gives a smoother gradient than any single example.
+
+The batch dimension is independent in the sense that example *i*'s computation doesn't see example *j* — except in BatchNorm, which is exactly why BatchNorm is awkward for variable-length sequences and why transformers use LayerNorm instead.
+
+Bigger batch = more parallelism but more memory. The Chapter 19 trick of "gradient accumulation" lets you simulate a large batch with a small one by accumulating gradients across several smaller forward/backward passes before stepping the optimizer.

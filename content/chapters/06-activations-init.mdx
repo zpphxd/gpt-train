@@ -1,0 +1,18 @@
+---
+chapter: 6
+title: "Activations, initialization, and gradients"
+milestone: "You can diagnose why a deep network's loss is stuck by looking at activation histograms."
+buzzwords: [activation, relu, gelu, xavier-init, vanishing-gradient, dropout]
+videos: [{ id: "P6sfmUTpUmc", start: "00:00:00", title: "Karpathy — makemore part 3" }]
+papers: ["1606.08415", "1207.0580"]
+notebook: "ch06_activations.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+A neural network is just matrix multiplications stitched together with non-linearities. Pick the wrong [[activation]] or the wrong initial weights and your gradients silently die — the loss looks like a flat line and you have no idea why. This chapter shows you how to *see* it: histograms of activations, gradients, weight updates. By the end you'll have an intuition for why GPT-2 uses GELU and how it initializes its weights.
+
+<PaperCard id="1606.08415" />
+
+<ColabButton notebook="ch06_activations.ipynb" label="Open the Chapter 6 notebook" />

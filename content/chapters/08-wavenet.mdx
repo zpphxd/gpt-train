@@ -1,0 +1,16 @@
+---
+chapter: 8
+title: "WaveNet — hierarchical features and the value of depth"
+milestone: "You can explain how hierarchical feature extraction lets a stack of layers reason over a longer context window."
+buzzwords: [dilated-conv, hierarchical-features, receptive-field]
+videos: [{ id: "t3YJ5hKiMQ0", start: "00:00:00", title: "Karpathy — makemore part 5 (WaveNet)" }]
+papers: []
+notebook: "ch08_wavenet.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+WaveNet is a convolutional architecture, not a transformer. We cover it as a small detour because it gives you cheap intuition for the question "why do we stack layers?" The answer — early layers see narrow context, later layers see wide context — is true for transformers too. By Chapter 14 you'll see why this matters when we start stacking transformer blocks.
+
+<ColabButton notebook="ch08_wavenet.ipynb" label="Open the Chapter 8 notebook" />

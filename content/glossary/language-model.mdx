@@ -1,0 +1,16 @@
+---
+term: Language model
+short: A function that assigns a probability distribution to the next token, given the previous tokens.
+related: [token, autoregressive, transformer, perplexity]
+chapter: 0
+---
+
+A language model is, formally, a function `P(token_t | token_1, …, token_{t-1})` — given the tokens you've seen so far, what's the probability distribution over what comes next? GPT-2, ChatGPT, Claude, Gemini — all variants of this same one-line definition.
+
+Two consequences worth internalizing:
+
+1. **A language model is not a database.** It does not look up facts. It generates one token at a time by sampling from a learned distribution. When it gets a fact right, that's because the training data contained the fact often enough that the distribution at that point reliably puts probability mass on the right next token.
+
+2. **A language model is not a planner.** It does not look ahead. It picks the next token, then the next, then the next. Anything that looks like multi-step reasoning is an emergent consequence of having been trained on text where humans reasoned in steps.
+
+The thing this course teaches you to build is the function. Everything that comes after — instruction tuning, RLHF, chat templates — assumes you have a working language model first.

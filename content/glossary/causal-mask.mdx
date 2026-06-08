@@ -1,0 +1,19 @@
+---
+term: Causal mask
+short: A lower-triangular mask that prevents tokens from attending to positions in the future during training.
+related: [self-attention, autoregressive, attention-weights]
+chapter: 11
+---
+
+Decoder-only transformers like GPT-2 generate text left-to-right. During training we feed the whole sequence at once and have each position predict the *next* token. If we let attention freely look at later positions, the model would learn to cheat — copy the answer instead of predicting it.
+
+The fix is the causal mask: before the softmax in attention, we set every score where the attended-to position is to the right of the attending position to `-∞`. Softmax of `-∞` is 0, so no attention weight goes to the future.
+
+In PyTorch:
+
+```python
+mask = torch.tril(torch.ones(T, T))           # 1s below and on the diagonal
+scores = scores.masked_fill(mask == 0, -inf)  # everything above the diagonal -> -inf
+```
+
+This is what makes the attention weight matrix's upper-right corner always white in the chapter-11 visualization.

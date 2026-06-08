@@ -1,0 +1,18 @@
+---
+chapter: 18
+title: "Mixed precision and FlashAttention"
+milestone: "You can train in bfloat16 and slot in FlashAttention without changing the model's outputs."
+buzzwords: [fp16, bf16, flash-attention, kv-cache]
+videos: [{ id: "l8pRSuU81PU", start: "02:15:00", title: "Karpathy — bfloat16, FlashAttention" }]
+papers: ["2205.14135"]
+notebook: "ch18_mixed_precision.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+[[fp16|float16]] and [[bf16|bfloat16]] let you train ~2× faster with ~½ the memory by using 16-bit instead of 32-bit numbers — but only one of them is safe. [[flash-attention|FlashAttention]] computes the same attention math with drastically less HBM traffic. Together they're the difference between training GPT-2 in a day vs a week on a single A100.
+
+<PaperCard id="2205.14135" />
+
+<ColabButton notebook="ch18_mixed_precision.ipynb" label="Open the Chapter 18 notebook" />

@@ -1,0 +1,16 @@
+---
+term: Shape
+short: The size of a tensor along each of its dimensions — written as a tuple like (B, T, C).
+related: [tensor, broadcasting, batch-dimension]
+chapter: 1
+---
+
+The shape of a tensor is the tuple of its sizes along each axis. A grayscale 28×28 image is shape `(28, 28)`. A batch of 64 such images is `(64, 28, 28)`. A batch of 64 token sequences, each 256 tokens long, each embedded into 768 numbers, is `(64, 256, 768)` — which you'll see written as `(B, T, C)` throughout the GPT codebase:
+
+- **B** — batch size: how many independent sequences are being processed in parallel
+- **T** — time / sequence length: how many tokens long each sequence is
+- **C** — channels / embedding dim: how many numbers represent each token
+
+Reading shape comments is how you debug a transformer. When `x` is `(B, T, C)` and a line of code claims to produce `(B, n_head, T, head_dim)`, you should be able to point at exactly which view/reshape/permute did the rearrangement.
+
+A useful habit: when you write a new module, leave shape comments at every line. They're documentation and a debugging aid.

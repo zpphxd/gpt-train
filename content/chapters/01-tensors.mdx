@@ -1,0 +1,87 @@
+---
+chapter: 1
+title: "Tensors — the only data structure you'll use"
+milestone: "You can read any tensor shape in nanoGPT and explain what each dimension represents."
+buzzwords: [tensor, shape, dtype, broadcasting, matmul, gpu, batch-dimension]
+videos: [{ id: "VMj-3S1tku0", start: "00:00:00", title: "Karpathy — micrograd intro (the first 10 minutes)" }]
+papers: []
+notebook: "ch01_tensors.ipynb"
+status: complete
+---
+
+A [[tensor]] is a multi-dimensional array of numbers. That's it. A scalar is a 0-D tensor, a vector is a 1-D tensor, a matrix is a 2-D tensor, and a stack of matrices is a 3-D tensor. Every single piece of data inside GPT-2 — your tokenized prompt, the weights of every layer, the gradients during training, the final probability distribution it spits out — is a tensor.
+
+## Why we obsess over shape
+
+Look at this line, lifted from nanoGPT's forward pass:
+
+```python
+x = self.transformer.wte(idx)  # (B, T, C)
+```
+
+The comment `(B, T, C)` is the [[shape]] of the resulting tensor:
+- `B` = batch size (how many sequences we're processing in parallel)
+- `T` = time / sequence length (how many tokens long each sequence is)
+- `C` = channels / embedding dimension (how many numbers each token gets turned into)
+
+If you handed me a transformer model and a single tensor `x` of shape `(64, 256, 768)`, I would know without asking: 64 sequences in this batch, 256 tokens each, 768 numbers per token. The whole rest of the model is just rearrangements and transformations of this `(B, T, C)` block.
+
+**Most of the bugs you will hit during this course are shape mismatches.** Whenever something explodes, your first move is to print the shape.
+
+## The five operations that build GPT
+
+Out of the dozens of tensor operations PyTorch exposes, GPT-2 is mostly built out of five:
+
+1. **Indexing** — `x[:, -1, :]` grabs the last token's embedding from every sequence in the batch.
+2. **Reshape / view** — rearranging the same numbers into a different shape, e.g. splitting `(B, T, n_head * head_dim)` into `(B, T, n_head, head_dim)`. The numbers don't move; the labels do.
+3. **Element-wise math** — add, multiply, GELU. Broadcasts (more below).
+4. **[[matmul|Matrix multiplication]]** — the workhorse. Both attention and the MLPs inside a transformer block are at heart big matmuls. We'll write `@` a lot.
+5. **Reductions** — `sum`, `mean`, `softmax`. These collapse a dimension.
+
+If you understand these five, you can read any transformer codebase. Karpathy's nanoGPT is about 300 lines of model code, and it's almost entirely these operations.
+
+## Broadcasting — the rule you'll get wrong twice
+
+[[broadcasting|Broadcasting]] is how PyTorch lets you add a `(3,)` to a `(2, 3)` without writing a loop. The smaller tensor is "stretched" along the missing dimension. The rule is:
+
+> Align shapes from the right. Two dimensions are compatible if they are equal, or one of them is 1.
+
+Try it:
+
+<CodePlayground
+  mode="python"
+  files={{
+    "main.py": `import numpy as np
+
+a = np.array([1.0, 2.0, 3.0])              # shape (3,)
+b = np.array([[10.0], [20.0]])             # shape (2, 1)
+
+# What's the shape of (a + b)? Predict, then run.
+print((a + b).shape)
+print(a + b)
+
+# Now try this — does it work? Why or why not?
+c = np.ones((2, 3))
+d = np.ones((4,))
+print((c + d).shape)
+`,
+  }}
+/>
+
+You will accidentally rely on broadcasting at some point during this course and be confused why your loss is wrong. The fix is always the same: print the shapes.
+
+## Dtype — what kind of number is it
+
+Every tensor has a [[dtype]] — `float32`, `float16`, `bfloat16`, `int64`, `bool`. Choosing the wrong one will silently make your model train slower, use 2× the memory, or worse: silently underflow to zero. By Chapter 18 you'll know why GPT-2 is trained in `bfloat16` and not `float16`. For now: tokens are integers (`int64`); everything else is a float.
+
+## Where tensors live: CPU vs GPU
+
+A tensor lives in memory somewhere. By default, on the CPU. You can move it: `x = x.to("cuda")` puts it on an NVIDIA GPU. The vast majority of GPT-2 training time is spent on the GPU doing matrix multiplications, because GPUs are very good at multiplying matrices and CPUs are not.
+
+The rule of thumb: if you try to do math between a CPU tensor and a GPU tensor, PyTorch will raise an error. If you train without moving the model to GPU, it will work — just five hundred times slower than necessary.
+
+## Finish the chapter in Colab
+
+<ColabButton notebook="ch01_tensors.ipynb" label="Open the Chapter 1 notebook" />
+
+The notebook walks through every tensor operation above with small print-the-shape exercises. Expected time: 20–30 minutes. Come back and mark the chapter complete when you're done.

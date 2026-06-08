@@ -1,0 +1,16 @@
+---
+term: Dtype
+short: The numeric format a tensor's entries are stored in — `float32`, `bfloat16`, `int64`, etc.
+related: [tensor, fp16, bf16]
+chapter: 1
+---
+
+A tensor's dtype tells you what kind of number each entry is. The ones you'll meet:
+
+- `float32` — 32-bit floating point. The default. Lots of dynamic range and precision; uses 4 bytes per number.
+- `float16` (a.k.a. `half`) — 16-bit float. Half the memory, but limited range — common cause of overflows during training.
+- `bfloat16` — also 16-bit, but with the same exponent range as `float32`. The dtype GPT-2 is actually trained in on modern hardware. See Chapter 18.
+- `int64` — 64-bit integer. Token IDs, indices, anything discrete.
+- `bool` — for masks.
+
+Switching dtype is almost free at small scale and *very* important at large scale. Training a 124M model in `bfloat16` instead of `float32` halves the memory and ~doubles the throughput. Doing the same switch carelessly to `float16` will produce NaN losses within a hundred steps because activations or gradients underflow.

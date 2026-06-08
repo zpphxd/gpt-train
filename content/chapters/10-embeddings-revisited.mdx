@@ -1,0 +1,16 @@
+---
+chapter: 10
+title: "Embeddings revisited — token + position"
+milestone: "You can implement the input layer of a transformer: token embedding + position embedding, summed."
+buzzwords: [token-embedding, position-embedding, embedding-table, learned-positions]
+videos: [{ id: "kCc8FmEb1nY", start: "00:30:00", title: "Karpathy — Let's build GPT (embedding layer)" }]
+papers: []
+notebook: "ch10_embeddings.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+In Chapter 5 you built one [[embedding]] table. The transformer uses two: one for the token identity (`wte` in nanoGPT), one for the position in the sequence (`wpe`). They get summed. We'll write both, look at what they each end up encoding, and discuss why GPT-2 uses learned position embeddings instead of the sinusoidal scheme from the original Vaswani paper.
+
+<ColabButton notebook="ch10_embeddings.ipynb" label="Open the Chapter 10 notebook" />

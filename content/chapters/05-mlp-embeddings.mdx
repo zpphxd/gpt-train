@@ -1,0 +1,18 @@
+---
+chapter: 5
+title: "MLPs and embeddings — Bengio 2003"
+milestone: "You can train a Bengio-style neural language model on names and explain how the embedding table is learned."
+buzzwords: [mlp, embedding, lookup-table, one-hot, cross-entropy, vocabulary]
+videos: [{ id: "PaCmpygFfXo", start: "00:35:00", title: "Karpathy — makemore MLP" }]
+papers: ["bengio2003", "1310.4546"]
+notebook: "ch05_mlp_embeddings.ipynb"
+status: stub
+---
+
+## What you'll learn
+
+Bengio's 2003 paper is where modern language modeling starts. You map each token to a learned dense vector (the [[embedding]]), concatenate the embeddings of the last *k* tokens, push through an [[mlp|MLP]], and predict the next token. Same recipe as GPT, just smaller and dumber. You'll build it, train it on names, and watch it generate new names that *almost* feel real.
+
+<PaperCard id="bengio2003" />
+
+<ColabButton notebook="ch05_mlp_embeddings.ipynb" label="Open the Chapter 5 notebook" />

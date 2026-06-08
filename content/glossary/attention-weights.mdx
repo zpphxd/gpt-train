@@ -1,0 +1,12 @@
+---
+term: Attention weights
+short: The (T × T) matrix produced by softmax(QKᵀ/√d) — entry [i, j] says how much token i attends to token j.
+related: [self-attention, scaled-dot-product, causal-mask]
+chapter: 11
+---
+
+The attention weights matrix is the most-stared-at object inside a trained transformer. It's `(T, T)` (or `(n_head, T, T)` in multi-head attention), each row sums to 1 because of the softmax, and after the causal mask is applied every entry above the diagonal is zero.
+
+Looking at the attention weights of a trained model is the simplest form of "interpretability." You can see which earlier tokens a given output token is pulling information from — and trained transformers develop heads that do specific things. Some heads track positional information ("look at the previous token"), some track syntactic structure, some implement induction-style copy patterns.
+
+When you build the chapter-11 visualization, this matrix is what you're rendering. Each cell's color is the value of one entry of the matrix.
